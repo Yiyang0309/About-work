@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="广州开发区投资集团有限公司 - 奋力打造全国一流的科技产投集团">
+  <title>广开投资集团 | 企业宣传</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
+
+    /* ===== Reset & Base ===== */
+    * { -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Scrollbar ===== */
+    ::-webkit-scrollbar { display: none; }
+
+    /* ===== Custom Tailwind ===== */
+    .tw-bg-primary { background: linear-gradient(135deg, #0a2a5e 0%, #0d3b7a 50%, #1a56a8 100%); }
+    .tw-text-primary { color: #0d3b7a; }
+    .tw-border-primary { border-color: #0d3b7a; }
+    .tw-bg-accent { background: linear-gradient(135deg, #0052a3 0%, #0077be 100%); }
+    .tw-shadow-card { box-shadow: 0 4px 24px rgba(13, 59, 122, 0.08); }
+    .tw-shadow-hover { box-shadow: 0 8px 32px rgba(13, 59, 122, 0.16); }
+
+    /* ===== Hero ===== */
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(37, 99, 235, 0.10) 0%, transparent 50%),
+        linear-gradient(160deg, #0a2a5e 0%, #0d3b7a 40%, #143d8a 70%, #1a56a8 100%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .hero-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) scale(1); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+    }
+    .hero-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(59,130,246,0.12) 0%, transparent 70%);
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: blur(40px);
+    }
+
+    /* ===== Logo placeholder ===== */
+    .logo-placeholder {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ===== Typewriter cursor ===== */
+    .cursor-blink::after {
+      content: '|';
+      animation: blink 1s step-end infinite;
+      color: #60a5fa;
+      font-weight: 300;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ===== Scroll indicator ===== */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.5);
+      font-size: 12px;
+      letter-spacing: 2px;
+      animation: bounceDown 2s ease-in-out infinite;
+    }
+    .scroll-indicator .mouse {
+      width: 22px;
+      height: 34px;
+      border: 2px solid rgba(255,255,255,0.35);
+      border-radius: 12px;
+      position: relative;
+    }
+    .scroll-indicator .mouse::after {
+      content: '';
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 8px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 2px;
+      animation: scrollWheel 1.5s ease-in-out infinite;
+    }
+    @keyframes scrollWheel {
+      0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+      50%      { transform: translateX(-50%) translateY(10px); opacity: 0; }
+    }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== Section common ===== */
+    .section-title { position: relative; display: inline-block; }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 48px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #0d3b7a, #60a5fa);
+    }
+    .section-title-center::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* ===== Stats ===== */
+    .stat-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(13, 59, 122, 0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .stat-card:active {
+      transform: scale(0.96);
+    }
+    .stat-number {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #0d3b7a, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ===== Cards ===== */
+    .biz-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 4px 24px rgba(13, 59, 122, 0.06);
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(13, 59, 122, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .biz-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0d3b7a, #60a5fa);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .biz-card:active::before { opacity: 1; }
+    .biz-card:active { transform: scale(0.97); box-shadow: 0 8px 32px rgba(13, 59, 122, 0.12); }
+    .biz-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    /* ===== Timeline / Milestone ===== */
+    .milestone-track {
+      position: relative;
+      padding-left: 28px;
+    }
+    .milestone-track::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #0d3b7a, #93c5fd, transparent);
+    }
+    .milestone-dot {
+      position: absolute;
+      left: 3px;
+      top: 6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid #0d3b7a;
+      box-shadow: 0 0 0 3px rgba(13, 59, 122, 0.1);
+    }
+    .milestone-item {
+      position: relative;
+      padding-bottom: 32px;
+    }
+    .milestone-item:last-child { padding-bottom: 0; }
+
+    /* ===== Animate on scroll ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== Footer ===== */
+    .footer-wave {
+      position: relative;
+      height: 60px;
+      background: #0a2a5e;
+    }
+    .footer-wave::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: 0;
+      right: 0;
+      height: 60px;
+      background: radial-gradient(ellipse at 50% 0%, #0a2a5e 0%, transparent 70%);
+    }
+
+    /* ===== Slogan emphasis ===== */
+    .slogan-highlight {
+      background: linear-gradient(135deg, #ffd700, #ffb300);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    /* ===== Safe area ===== */
+    .pb-safe { padding-bottom: env(safe-area-inset-bottom, 24px); }
+  </style>
+
+  <!-- Tailwind config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          screens: { 'xs': '375px' },
+        }
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- ============================================================ -->
+  <!-- HERO SECTION                                                 -->
+  <!-- ============================================================ -->
+  <section class="hero-section relative text-white px-6">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+
+    <!-- Floating particles (injected by JS) -->
+    <div id="particles-container" style="position:absolute;inset:0;pointer-events:none;overflow:hidden;"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 flex flex-col items-center text-center max-w-md mx-auto">
+
+      <!-- Logo -->
+      <div class="logo-placeholder mb-6">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+          <path d="M18 2L34 10V26L18 34L2 26V10L18 2Z" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
+          <path d="M18 10L26 14V22L18 26L10 22V14L18 10Z" fill="rgba(255,255,255,0.15)"/>
+          <circle cx="18" cy="18" r="3" fill="rgba(255,255,255,0.6)"/>
+        </svg>
+      </div>
+
+      <!-- Company name -->
+      <p class="text-sm tracking-[4px] text-blue-200/80 uppercase mb-3 font-light">
+        广州开发区投资集团有限公司
+      </p>
+
+      <!-- Slogan -->
+      <h1 class="text-2xl xs:text-3xl sm:text-4xl font-bold leading-tight mb-8">
+        <span id="slogan-text" class="cursor-blink"></span>
+      </h1>
+
+      <!-- Divider -->
+      <div class="w-16 h-[2px] bg-gradient-to-r from-transparent via-blue-400 to-transparent mb-8"></div>
+
+      <!-- Sub description -->
+      <p class="text-sm xs:text-base text-blue-200/70 leading-relaxed max-w-xs">
+        AAA国内信用评级 · 惠誉BBB+国际评级<br>
+        国有独资 · 总资产超700亿
+      </p>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" onclick="document.getElementById('intro').scrollIntoView({behavior:'smooth'})">
+      <div class="mouse"></div>
+      <span>向下滚动</span>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- COMPANY INTRO                                                 -->
+  <!-- ============================================================ -->
+  <section id="intro" class="relative bg-white px-6 pt-16 pb-12">
+    <div class="max-w-lg mx-auto">
+      <!-- Title -->
+      <h2 class="section-title text-xl xs:text-2xl font-bold tw-text-primary mb-2 reveal">
+        公司简介
+      </h2>
+      <p class="text-xs text-gray-400 mb-6 reveal reveal-delay-1">ABOUT US</p>
+
+      <!-- Description -->
+      <div class="text-sm xs:text-base leading-7 text-gray-600 space-y-4 reveal reveal-delay-2">
+        <p>
+          广州开发区投资集团有限公司成立于
+          <span class="font-semibold tw-text-primary">1992年1月</span>，
+          注册资本约<span class="font-semibold tw-text-primary">71亿元</span>，
+          总资产超<span class="font-semibold tw-text-primary">700亿元</span>，
+          投资企业超<span class="font-semibold tw-text-primary">150家</span>。
+        </p>
+        <p>
+          拥有 AAA国内信用评级 和 惠誉BBB+国际评级，
+          是广州开发区、黄埔区的<span class="font-semibold tw-text-primary">国有独资企业</span>。
+        </p>
+        <p>
+          实施<strong>「党建+、上市公司＋、科技园区＋、科研院所＋、产业基金＋」</strong>
+          五大战略，致力于打造<strong>高科技产业投资商、科技产业社区营运商、科创生态服务商</strong>，
+          成为科技创新引领、产业社区构建、投资平台服务的领跑者和新标杆。
+        </p>
+      </div>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-3 gap-3 mt-10 reveal reveal-delay-3">
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="71">0</span>亿+</div>
+          <p class="text-[11px] text-gray-400 mt-1">注册资本</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="700">0</span>亿+</div>
+          <p class="text-[11px] text-gray-400 mt-1">总资产</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span class="counter" data-target="150">0</span>家+</div>
+          <p class="text-[11px] text-gray-400 mt-1">投资企业</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- STRATEGY (党建+ 等)                                          -->
+  <!-- ============================================================ -->
+  <section class="relative bg-[#f0f4f9] px-6 py-14">
+    <div class="max-w-lg mx-auto">
+      <h2 class="section-title section-title-center text-center text-xl xs:text-2xl font-bold tw-text-primary mb-2 reveal">
+        五大战略
+      </h2>
+      <p class="text-xs text-gray-400 text-center mb-10 reveal reveal-delay-1">STRATEGIES</p>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="biz-card flex flex-col items-center text-center py-6 px-4 reveal reveal-delay-1">
+          <div class="biz-icon bg-blue-50 text-blue-600 mb-3 text-xl">🧬</div>
+          <span class="text-sm font-semibold text-gray-800">党建+</span>
+        </div>
+        <div class="biz-card flex flex-col items-center text-center py-6 px-4 reveal reveal-delay-2">
+          <div class="biz-icon bg-blue-50 text-blue-600 mb-3 text-xl">🏢</div>
+          <span class="text-sm font-semibold text-gray-800">上市公司＋</span>
+        </div>
+        <div class="biz-card flex flex-col items-center text-center py-6 px-4 reveal reveal-delay-2">
+          <div class="biz-icon bg-blue-50 text-blue-600 mb-3 text-xl">🏗️</div>
+          <span class="text-sm font-semibold text-gray-800">科技园区＋</span>
+        </div>
+        <div class="biz-card flex flex-col items-center text-center py-6 px-4 reveal reveal-delay-3">
+          <div class="biz-icon bg-blue-50 text-blue-600 mb-3 text-xl">🔬</div>
+          <span class="text-sm font-semibold text-gray-800">科研院所＋</span>
+        </div>
+        <div class="biz-card flex flex-col items-center text-center py-6 px-4 col-span-2 max-w-[80%] mx-auto w-full reveal reveal-delay-4">
+          <div class="biz-icon bg-blue-50 text-blue-600 mb-3 text-xl">💰</div>
+          <span class="text-sm font-semibold text-gray-800">产业基金＋</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CORE BUSINESS (四大主业) - Card Layout                        -->
+  <!-- ============================================================ -->
+  <section id="business" class="relative bg-white px-6 py-14">
+    <div class="max-w-lg mx-auto">
+      <h2 class="section-title section-title-center text-center text-xl xs:text-2xl font-bold tw-text-primary mb-2 reveal">
+        核心主业
+      </h2>
+      <p class="text-xs text-gray-400 text-center mb-2 reveal reveal-delay-1">CORE BUSINESS</p>
+
+      <p class="text-sm text-gray-500 text-center leading-relaxed max-w-sm mx-auto mb-10 reveal reveal-delay-1">
+        聚焦<span class="font-semibold tw-text-primary">四大主业</span>，
+        立足新发展阶段，致力成为全国一流的科技产投集团
+      </p>
+
+      <!-- Cards -->
+      <div class="space-y-4">
+        <!-- Card 1 -->
+        <div class="biz-card reveal reveal-delay-1">
+          <div class="flex items-start gap-4">
+            <div class="biz-icon bg-blue-50 text-blue-600 text-lg">⚙️</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-sm xs:text-base tw-text-primary mb-2">
+                智能制造 &amp; 先进制造
+              </h3>
+              <p class="text-xs xs:text-sm text-gray-500 leading-relaxed">
+                聚焦高端装备、智能网联汽车、电子信息等战略性新兴产业，
+                推动制造业高端化、智能化、绿色化发展。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="biz-card reveal reveal-delay-2">
+          <div class="flex items-start gap-4">
+            <div class="biz-icon bg-pink-50 text-pink-500 text-lg">💄</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-sm xs:text-base tw-text-primary mb-2">
+                美容美妆 &amp; 大健康
+              </h3>
+              <p class="text-xs xs:text-sm text-gray-500 leading-relaxed">
+                依托"中国美妆之都"产业优势，打造美妆大健康全产业链生态，
+                覆盖研发、生产、品牌、渠道等核心环节。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="biz-card reveal reveal-delay-3">
+          <div class="flex items-start gap-4">
+            <div class="biz-icon bg-amber-50 text-amber-600 text-lg">📈</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-sm xs:text-base tw-text-primary mb-2">
+                重大产业投资 &amp; 资本运作
+              </h3>
+              <p class="text-xs xs:text-sm text-gray-500 leading-relaxed">
+                发挥国有资本投资公司功能，以产业基金群为纽带，
+                开展重大产业项目投资与资本运营。
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="biz-card reveal reveal-delay-4">
+          <div class="flex items-start gap-4">
+            <div class="biz-icon bg-emerald-50 text-emerald-600 text-lg">🏬</div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-bold text-sm xs:text-base tw-text-primary mb-2">
+                科技园区投资 &amp; 运营服务
+              </h3>
+              <p class="text-xs xs:text-sm text-gray-500 leading-relaxed">
+                打造高品质科技产业社区，提供全生命周期运营服务，
+                构建"空间+服务+投资"的创新生态。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- VISION / MISSION                                              -->
+  <!-- ============================================================ -->
+  <section class="relative px-6 py-14 tw-bg-primary text-white">
+    <div class="max-w-lg mx-auto text-center">
+      <!-- Decorative -->
+      <div class="w-12 h-[2px] bg-gradient-to-r from-transparent via-blue-300 to-transparent mx-auto mb-6 reveal"></div>
+
+      <h2 class="text-xl xs:text-2xl font-bold mb-6 reveal reveal-delay-1">
+        企业定位
+      </h2>
+
+      <div class="space-y-6 text-sm xs:text-base leading-relaxed text-blue-100/90 reveal reveal-delay-2">
+        <p>
+          广州开发区区级<span class="font-semibold text-white">重大产业投资平台</span>
+          和<span class="font-semibold text-white">国有资本投资公司</span>
+        </p>
+        <div class="w-8 h-[2px] bg-blue-400/40 mx-auto"></div>
+        <p>
+          致力成为<span class="slogan-highlight">全国一流的科技产投集团</span>
+        </p>
+      </div>
+
+      <!-- Three roles -->
+      <div class="grid grid-cols-1 gap-3 mt-10 reveal reveal-delay-3">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl px-5 py-4 border border-white/10">
+          <div class="text-lg mb-1">🏭</div>
+          <p class="text-sm font-medium text-white">高科技产业投资商</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl px-5 py-4 border border-white/10">
+          <div class="text-lg mb-1">🏘️</div>
+          <p class="text-sm font-medium text-white">科技产业社区营运商</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl px-5 py-4 border border-white/10">
+          <div class="text-lg mb-1">🤝</div>
+          <p class="text-sm font-medium text-white">科创生态服务商</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- RATINGS & CERTIFICATIONS                                      -->
+  <!-- ============================================================ -->
+  <section class="relative bg-white px-6 py-14">
+    <div class="max-w-lg mx-auto">
+      <h2 class="section-title section-title-center text-center text-xl xs:text-2xl font-bold tw-text-primary mb-2 reveal">
+        信用评级
+      </h2>
+      <p class="text-xs text-gray-400 text-center mb-10 reveal reveal-delay-1">RATINGS</p>
+
+      <div class="flex justify-center gap-4 reveal reveal-delay-2">
+        <div class="flex-1 bg-gradient-to-b from-blue-50 to-white rounded-2xl p-5 text-center border border-blue-100/50 shadow-sm">
+          <div class="text-2xl font-black tw-text-primary mb-1">AAA</div>
+          <p class="text-xs text-gray-400">国内信用评级</p>
+          <p class="text-[10px] text-gray-300 mt-1">国内最高等级</p>
+        </div>
+        <div class="flex-1 bg-gradient-to-b from-amber-50 to-white rounded-2xl p-5 text-center border border-amber-100/50 shadow-sm">
+          <div class="text-xl font-black text-amber-700 mb-1">BBB+</div>
+          <p class="text-xs text-gray-400">惠誉国际评级</p>
+          <p class="text-[10px] text-gray-300 mt-1">投资级</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FOOTER                                                        -->
+  <!-- ============================================================ -->
+  <footer class="tw-bg-primary text-white/70 px-6 pt-10 pb-safe">
+    <div class="max-w-lg mx-auto text-center">
+      <div class="flex items-center justify-center gap-2 mb-4">
+        <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+          <path d="M18 2L34 10V26L18 34L2 26V10L18 2Z" stroke="rgba(255,255,255,0.5)" stroke-width="1.2"/>
+          <path d="M18 10L26 14V22L18 26L10 22V14L18 10Z" fill="rgba(255,255,255,0.08)"/>
+          <circle cx="18" cy="18" r="2.5" fill="rgba(255,255,255,0.4)"/>
+        </svg>
+        <span class="text-sm font-medium text-white/80">广开投资集团</span>
+      </div>
+      <p class="text-xs leading-relaxed text-blue-200/50">
+        广州开发区投资集团有限公司<br>
+        地址：广州开发区 · 黄埔区
+      </p>
+      <div class="mt-6 pt-6 border-t border-white/10 text-[11px] text-blue-200/40">
+        &copy; 2026 广州开发区投资集团有限公司 版权所有
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================ -->
+  <!-- JAVASCRIPT                                                    -->
+  <!-- ============================================================ -->
+  <script>
+    (function() {
+      'use strict';
+
+      /* ========================================================== */
+      /* 1. Typewriter Slogan                                        */
+      /* ========================================================== */
+      const slogan = '奋力打造全国一流的科技产投集团';
+      const el = document.getElementById('slogan-text');
+      let idx = 0;
+      function type() {
+        if (idx < slogan.length) {
+          el.textContent = slogan.slice(0, idx + 1);
+          idx++;
+          setTimeout(type, 70 + Math.random() * 50);
+        } else {
+          el.classList.remove('cursor-blink');
+        }
+      }
+      // Start after a short delay
+      setTimeout(type, 500);
+
+      /* ========================================================== */
+      /* 2. Floating Particles                                       */
+      /* ========================================================== */
+      const container = document.getElementById('particles-container');
+      if (container) {
+        for (let i = 0; i < 16; i++) {
+          const p = document.createElement('div');
+          p.className = 'hero-particle';
+          const size = 4 + Math.random() * 8;
+          p.style.width = size + 'px';
+          p.style.height = size + 'px';
+          p.style.left = Math.random() * 100 + '%';
+          p.style.bottom = '-10px';
+          p.style.animationDuration = (12 + Math.random() * 20) + 's';
+          p.style.animationDelay = (Math.random() * 10) + 's';
+          container.appendChild(p);
+        }
+      }
+
+      /* ========================================================== */
+      /* 3. Counter Animation                                        */
+      /* ========================================================== */
+      function animateCounters() {
+        document.querySelectorAll('.counter').forEach(counter => {
+          const target = parseInt(counter.dataset.target, 10);
+          const duration = 1200;
+          const step = Math.max(1, Math.floor(target / 40));
+          let current = 0;
+
+          function update() {
+            current = Math.min(current + step, target);
+            counter.textContent = current;
+            if (current < target) {
+              requestAnimationFrame(() => setTimeout(update, 30));
+            }
+          }
+          update();
+        });
+      }
+
+      /* ========================================================== */
+      /* 4. Scroll Reveal (Intersection Observer)                    */
+      /* ========================================================== */
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            // If this contains counters, trigger them once
+            if (entry.target.querySelector('.counter')) {
+              animateCounters();
+            }
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+      /* ========================================================== */
+      /* 5. Smooth scroll for anchor clicks                          */
+      /* ========================================================== */
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
